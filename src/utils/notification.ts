@@ -1,16 +1,23 @@
-export function validateNotificationLink(link: string, linkTemplate: string): boolean {
-	// check if template is '*' wildcard that allows anything
-	if (linkTemplate === '*') {
+export function validateNotificationLink(link: string, linkBaseUrl?: string): boolean {
+	// if no link or linkBaseUrl, then no validation is needed
+	if ((link === null || link === undefined) && (linkBaseUrl === null || linkBaseUrl === undefined)) {
 		return true;
 	}
-	// escape special regex characters
-	let templateRegex = linkTemplate.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
-	// replace template variable with regex pattern to match any valid segment
-	templateRegex = templateRegex.replace(/{{[^{}]*}}/g, '([^/]+)');
-	// replace wildcard * with regex pattern to match any sequence of characters
-	templateRegex = templateRegex.replace(/\*/g, '.*');
-	// create regex to represent entire template
-	const regex = new RegExp(`^${templateRegex}$`);
-	// test the link against the regex
-	return regex.test(link);
+	// if link is present but no linkBaseUrl, then validation fails
+	if (link && (linkBaseUrl === null || linkBaseUrl === undefined)) {
+		return false;
+	}
+	// check if template is '*' wildcard that allows anything (not recommended though)
+	if (linkBaseUrl === '*') {
+		return true;
+	}
+	// if link is not present but linkBaseUrl is present, then validation fails
+	if ((link === null || link === undefined) && linkBaseUrl) {
+		return false;
+	}
+	// validate link against linkBaseUrl
+	if (!link.startsWith(linkBaseUrl)) {
+		return false;
+	}
+	return true;
 }

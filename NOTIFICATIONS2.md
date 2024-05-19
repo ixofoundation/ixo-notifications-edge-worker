@@ -77,7 +77,7 @@ The `/v2/notifications/templates` endpoint is used to create or update a notific
 - `subtitle` (optional): The subtitle of the notification template.
 - `message` (required): The message content of the notification template.
 - `image` (optional): A URL or a reference to the image associated with the notification template.
-- `linkTemplate` (optional): The URL template that will be used to generate the link in the notification.
+- `linkBaseUrl` (optional): The URL template that will be used to generate the link in the notification.
 - `linkLabel` (optional): The label for the link in the notification.
 - `type` (required): The type of the notification template.
 - `expireAt` (optional): The expiration date of the notification template.

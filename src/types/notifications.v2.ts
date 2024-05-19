@@ -1,42 +1,4 @@
-export type Notification = {
-	id: number;
-	title: string;
-	message: string;
-	status: string;
-	createdAt: string;
-	expireAt: string;
-	did: string;
-	type: string;
-	ticket?: string;
-	receipt?: string;
-	error?: string;
-};
-
 export type NotificationRequest = {
-	title: string;
-	message: string;
-	status: string;
-	createdAt: string;
-	expireAt: string;
-	did: string;
-	type: string;
-};
-
-export type NotificationResponse = {
-	id: number;
-	title: string;
-	message: string;
-	status: string;
-	createdAt: string;
-	expireAt: string;
-	did: string;
-	type: string;
-	ticket?: string;
-	receipt?: string;
-	error?: string;
-};
-
-export type NotificationV2Request = {
 	id: number;
 	template: number;
 	link?: string;
@@ -51,7 +13,7 @@ export type NotificationTemplate = {
 	subtitle?: string;
 	message?: string;
 	image?: string; // url
-	linkTemplate?: string;
+	linkBaseUrl?: string;
 	linkLabel?: string; // max length
 	type: 'feedback' | 'purchase' | 'test';
 	expireAt?: string; // ISO 8601
@@ -66,22 +28,34 @@ export type NotificationTemplateRequest = {
 	subtitle?: string;
 	message: string;
 	image?: string;
-	linkTemplate?: string;
+	linkBaseUrl?: string;
 	linkLabel?: string;
 	type?: string;
 	expireAt?: string;
 	status?: string;
 };
 
-export type NotificationV2 = {
+export type Notification = {
 	id: number;
-	template: number;
-	user: number;
-	link?: string;
-	expireAt?: string;
+	title: string;
+	message: string;
 	status: string;
 	createdAt: string;
+	expireAt: string;
+	did: string;
+	type: string;
 	ticket?: string;
 	receipt?: string;
 	error?: string;
+
+	// id: number;
+	// template: number;
+	// user: number;
+	// link?: string;
+	// expireAt?: string;
+	// status: string;
+	// createdAt: string;
+	// ticket?: string;
+	// receipt?: string;
+	// error?: string;
 };

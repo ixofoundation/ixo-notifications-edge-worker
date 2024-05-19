@@ -14,7 +14,9 @@
 		"db:schema": "wrangler d1 execute notifications --file schemas/schema.sql"
 	},
 	"dependencies": {
-		"expo-server-sdk": "3.6.0",
+		"apisauce": "^3.0.1",
+		"expo-server-sdk": "3.9.0",
+		"fetch": "^1.1.0",
 		"hono": "^2.5.7"
 	},
 	"devDependencies": {
