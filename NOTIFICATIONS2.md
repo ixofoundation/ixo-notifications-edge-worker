@@ -1,5 +1,7 @@
 # Notifications V2
 
+> **Notice:** All endpoints have been deprecated in favour of the new [IXO Notifications Server](https://notifications.ixo.earth)
+
 ## GET /v2/notifications/templates
 
 ### Overview

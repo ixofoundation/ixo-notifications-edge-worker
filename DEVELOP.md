@@ -1,5 +1,7 @@
 ## Usage
 
+> **Notice:** This project have been deprecated in favour of the new [IXO Notifications Server](https://notifications.ixo.earth)
+
 ### Install
 
 ```
